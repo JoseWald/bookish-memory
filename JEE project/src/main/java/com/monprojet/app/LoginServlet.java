@@ -62,8 +62,8 @@ public class LoginServlet extends HttpServlet {
                response.sendRedirect(request.getContextPath() + "/accueil.jsp");
         } else {
             request.setAttribute("erreur", "Identifiants incorrects");
-            System.out.println(" Redirection vers test.jsp pour affichage d'erreur");
-            request.getRequestDispatcher("test.jsp").forward(request, response);
+            System.out.println(" Affichage de l'erreur sur login.jsp");
+            request.getRequestDispatcher("login.jsp").forward(request, response);
         }
     }
 }

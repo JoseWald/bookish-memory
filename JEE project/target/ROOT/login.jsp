@@ -56,24 +56,44 @@
     }
 
     .error {
-      color: red;
-      margin-top: 10px;
+      color: #d8000c;
+      background-color: #ffdddd;
+      padding: 10px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      animation: shake 0.3s ease-in-out;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <h2> Connexion</h2>
-    <form action="LoginServlet" method="post">
-      <input type="text" name="nom" placeholder="Nom d'utilisateur" required>
-      <input type="password" name="motdepasse" placeholder="Mot de passe" required>
-      <input type="submit" value="Se connecter">
-    </form>
+    <h2>Connexion</h2>
 
     <% String erreur = (String) request.getAttribute("erreur");
        if (erreur != null) { %>
        <div class="error"><%= erreur %></div>
     <% } %>
+
+    <form action="LoginServlet" method="post">
+      <input type="text" name="nom" placeholder="Nom d'utilisateur"
+             value="<%= request.getParameter("nom") != null ? request.getParameter("nom") : "" %>" required>
+      <input type="password" name="motdepasse" placeholder="Mot de passe" required>
+      <input type="submit" value="Se connecter">
+    </form>
   </div>
+
+  <script>
+    <% if (request.getAttribute("erreur") != null) { %>
+      document.querySelector('input[name="motdepasse"]').focus();
+    <% } %>
+  </script>
 </body>
 </html>
