@@ -1,6 +1,35 @@
 version: '3.8'
+
 services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: appdb
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: apppass
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - jee-net
+
   tomcat:
     build: .
+    container_name: mon-projet-tomcat
     ports:
       - "8080:8080"
+    depends_on:
+      - mysql
+    networks:
+      - jee-net
+
+volumes:
+  db_data:
+
+networks:
+  jee-net:
+    driver: bridge

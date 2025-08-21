@@ -1,0 +1,8 @@
+com/monprojet/app/TestConnexion.class
+com/monprojet/app/DeleteServlet.class
+com/monprojet/app/LogoutServlet.class
+com/monprojet/app/TodoServlet.class
+com/monprojet/app/UserDAO.class
+com/monprojet/app/LoginServlet.class
+com/monprojet/model/User.class
+com/monprojet/db/InitDatabase.class
